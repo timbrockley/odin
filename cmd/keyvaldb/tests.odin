@@ -444,11 +444,14 @@ test_checkKeyName :: proc(t: ^testing.T) {
 	//----------------------------------------
 	testing.expect(t, !checkKeyName("$"))
 	testing.expect(t, !checkKeyName("."))
+	testing.expect(t, !checkKeyName("-"))
+	testing.expect(t, !checkKeyName("0"))
 	//----------------------------------------
 	testing.expect(t, checkKeyName("_"))
-	testing.expect(t, checkKeyName("0"))
 	testing.expect(t, checkKeyName("A"))
 	testing.expect(t, checkKeyName("a"))
+	testing.expect(t, checkKeyName("a1"))
+	testing.expect(t, checkKeyName("a-b"))
 	//----------------------------------------
 }
 

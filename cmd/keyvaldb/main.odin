@@ -493,10 +493,15 @@ checkKeyName :: proc(name: string) -> bool {
 	//------------------------------------------------------------
 	if name == "" || name == config_filename {return false}
 	//------------------------------------------------------------
-	for char in name {
-		switch char {
+	switch name[0] {
+	case 'A' ..= 'Z', 'a' ..= 'z', '_':
+	case:
+		return false
+	}
+	//------------------------------------------------------------
+	for index in 1 ..< len(name) {
+		switch name[index] {
 		case 'A' ..= 'Z', 'a' ..= 'z', '0' ..= '9', '_', '-':
-			continue
 		case:
 			return false
 		}
