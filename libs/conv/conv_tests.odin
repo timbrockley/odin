@@ -2,26 +2,26 @@
 
 package conv
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 import "core:mem/virtual"
 import "core:testing"
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 arena: virtual.Arena
 allocator := virtual.arena_allocator(&arena)
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(fini)
 deinit_test :: proc() {virtual.arena_destroy(&arena)}
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_base_encode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:           string,
 		expected:       string,
@@ -34,20 +34,20 @@ test_base_encode :: proc(t: ^testing.T) {
 		{data = "AAAA", expected = "8x_j)", expected_error = Error(nil)},
 		{data = "ABC\U0001F427", expected = "8xix1W</w", expected_error = Error(nil)},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := base_encode(data = test_case.data, allocator = allocator)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, test_case.expected_error)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_base_decode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:           string,
 		expected:       string,
@@ -60,20 +60,20 @@ test_base_decode :: proc(t: ^testing.T) {
 		{data = "8x_j)", expected = "AAAA", expected_error = Error(nil)},
 		{data = "8xix1W</w", expected = "ABC\U0001F427", expected_error = Error(nil)},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := base_decode(data = test_case.data, allocator = allocator)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, nil)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_base64_encode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:     string,
 		expected: string,
@@ -86,20 +86,20 @@ test_base64_encode :: proc(t: ^testing.T) {
 		{data = "ABC\U0001F427", expected = "QUJD8J+Qpw=="},
 		{data = "\U0001F427\U0001F427", expected = "8J+Qp/CfkKc="},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := base64_encode(data = test_case.data, allocator = allocator)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, nil)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_base64_decode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:     string,
 		expected: string,
@@ -112,20 +112,20 @@ test_base64_decode :: proc(t: ^testing.T) {
 		{data = "QUJD8J+Qpw==", expected = "ABC\U0001F427"},
 		{data = "8J+Qp/CfkKc=", expected = "\U0001F427\U0001F427"},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := base64_decode(data = test_case.data, allocator = allocator)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, nil)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_base64url_encode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:     string,
 		expected: string,
@@ -138,20 +138,20 @@ test_base64url_encode :: proc(t: ^testing.T) {
 		{data = "ABC\U0001F427", expected = "QUJD8J-Qpw"},
 		{data = "\U0001F427\U0001F427", expected = "8J-Qp_CfkKc"},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := base64url_encode(data = test_case.data, allocator = allocator)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, nil)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_base64url_decode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:     string,
 		expected: string,
@@ -164,20 +164,20 @@ test_base64url_decode :: proc(t: ^testing.T) {
 		{data = "QUJD8J-Qpw", expected = "ABC\U0001F427"},
 		{data = "8J-Qp_CfkKc", expected = "\U0001F427\U0001F427"},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := base64url_decode(data = test_case.data, allocator = allocator)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, nil)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_base91_encode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:           string,
 		escape:         bool,
@@ -220,7 +220,7 @@ test_base91_encode :: proc(t: ^testing.T) {
 			expected_error = Error(nil),
 		},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := base91_encode(
 			data = test_case.data,
@@ -230,14 +230,14 @@ test_base91_encode :: proc(t: ^testing.T) {
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, test_case.expected_error)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_base91_decode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:           string,
 		unescape:       bool,
@@ -280,7 +280,7 @@ test_base91_decode :: proc(t: ^testing.T) {
 			expected_error = Error(nil),
 		},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := base91_decode(
 			data = test_case.data,
@@ -290,14 +290,14 @@ test_base91_decode :: proc(t: ^testing.T) {
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, test_case.expected_error)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_hex_encode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:           string,
 		expected:       string,
@@ -307,20 +307,20 @@ test_hex_encode :: proc(t: ^testing.T) {
 		{data = "ABC", expected = "414243", expected_error = Error(nil)},
 		{data = "ABC\U0001F427", expected = "414243F09F90A7", expected_error = Error(nil)},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := hex_encode(data = test_case.data, allocator = allocator)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, test_case.expected_error)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_hex_decode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:           string,
 		expected:       string,
@@ -332,20 +332,20 @@ test_hex_decode :: proc(t: ^testing.T) {
 		{data = "414243", expected = "ABC", expected_error = Error(nil)},
 		{data = "414243F09F90A7", expected = "ABC\U0001F427", expected_error = Error(nil)},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := hex_decode(data = test_case.data, allocator = allocator)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, test_case.expected_error)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_hexValueEncode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:           u8,
 		expected:       u8,
@@ -369,20 +369,20 @@ test_hexValueEncode :: proc(t: ^testing.T) {
 		{data = 15, expected = 'F', expected_error = Error(nil)},
 		{data = 16, expected = 0, expected_error = .InvalidHexValue},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := hexValueEncode(test_case.data)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, test_case.expected_error)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
 
 @(test)
 test_hexValueDecode :: proc(t: ^testing.T) {
-	//----------------------------------------
+	//------------------------------------------------------------
 	test_cases := []struct {
 		data:           u8,
 		expected:       u8,
@@ -407,13 +407,94 @@ test_hexValueDecode :: proc(t: ^testing.T) {
 		{data = 'G', expected = 0, expected_error = .InvalidEncodedHexCharacter},
 		{data = '#', expected = 0, expected_error = .InvalidEncodedHexCharacter},
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 	for test_case in test_cases {
 		result, err := hexValueDecode(test_case.data)
 		testing.expect_value(t, result, test_case.expected)
 		testing.expect_value(t, err, test_case.expected_error)
 	}
-	//----------------------------------------
+	//------------------------------------------------------------
 }
 
-//------------------------------------------------------------
+//--------------------------------------------------------------------------------
+
+@(test)
+test_codePointToSurrogates :: proc(t: ^testing.T) {
+	//------------------------------------------------------------
+	test_cases := []struct {
+		code_point:     rune,
+		expected_high:  rune,
+		expected_low:   rune,
+		expected_error: Error,
+	} {
+		{code_point = 0, expected_high = 0, expected_low = 0, expected_error = .InvalidCodepoint},
+		{
+			code_point = 0xFFFF,
+			expected_high = 0,
+			expected_low = 0,
+			expected_error = .InvalidCodepoint,
+		},
+		{
+			code_point = 0x110000,
+			expected_high = 0,
+			expected_low = 0,
+			expected_error = .InvalidCodepoint,
+		},
+		{
+			code_point = 0x10000,
+			expected_high = 55296,
+			expected_low = 56320,
+			expected_error = Error(nil),
+		},
+		{
+			code_point = 0x10FFFF,
+			expected_high = 56319,
+			expected_low = 57343,
+			expected_error = Error(nil),
+		},
+		{
+			code_point = 0x1f427,
+			expected_high = 55357,
+			expected_low = 56359,
+			expected_error = Error(nil),
+		},
+	}
+	//------------------------------------------------------------
+	for test_case in test_cases {
+		H, L, err := codePointToSurrogates(test_case.code_point)
+		testing.expect_value(t, u16(H), u16(test_case.expected_high))
+		testing.expect_value(t, u16(L), u16(test_case.expected_low))
+		testing.expect_value(t, err, test_case.expected_error)
+	}
+	//------------------------------------------------------------
+}
+
+//--------------------------------------------------------------------------------
+@(test)
+test_surrogatesToCodepoint :: proc(t: ^testing.T) {
+	//------------------------------------------------------------
+	test_cases := []struct {
+		high:                rune,
+		low:                 rune,
+		expected_code_point: rune,
+		expected_error:      Error,
+	} {
+		{high = 0, low = 0, expected_code_point = 0, expected_error = .InvalidSurrogate},
+		{high = 0xD7FF, low = 0, expected_code_point = 0, expected_error = .InvalidSurrogate},
+		{high = 0xDC00, low = 0, expected_code_point = 0, expected_error = .InvalidSurrogate},
+		{high = 0, low = 0xDBFF, expected_code_point = 0, expected_error = .InvalidSurrogate},
+		{high = 0, low = 0xE000, expected_code_point = 0, expected_error = .InvalidSurrogate},
+		{high = 55296, low = 56320, expected_code_point = 0x10000, expected_error = Error(nil)},
+		{high = 56319, low = 57343, expected_code_point = 0x10FFFF, expected_error = Error(nil)},
+		{high = 55357, low = 56359, expected_code_point = 0x1f427, expected_error = Error(nil)},
+	}
+	//------------------------------------------------------------
+	for test_case in test_cases {
+		code_point, err := surrogatesToCodepoint(test_case.high, test_case.low)
+		testing.expect_value(t, u32(code_point), u32(test_case.expected_code_point))
+		testing.expect_value(t, err, test_case.expected_error)
+	}
+	//------------------------------------------------------------
+}
+
+//--------------------------------------------------------------------------------

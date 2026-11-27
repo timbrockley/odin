@@ -27,6 +27,7 @@ Error :: union #shared_nil {
 }
 
 PowerCheckError :: enum {
+	None,
 	FilePathNotFound,
 	ReadError,
 	PowerStatusUnknown,

@@ -22,6 +22,7 @@ Error :: union #shared_nil {
 }
 
 ArgumentsError :: enum {
+	None,
 	InvalidArgument,
 }
 
