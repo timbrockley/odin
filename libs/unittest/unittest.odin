@@ -240,7 +240,7 @@ compareCString :: proc(name: string, actual: cstring, expected: cstring, loc := 
 	//-----------------------------------------------------------
 }
 //--------------------------------------------------------------------------------
-compareBytes :: proc(name: string, actual: []byte, expected: []byte, loc := #caller_location) {
+compareBytes :: proc(name: string, actual: []u8, expected: []u8, loc := #caller_location) {
 	//-----------------------------------------------------------
 	if options.skip_after_fail && count_failed > 0 do return
 	//-----------------------------------------------------------
@@ -546,18 +546,18 @@ testNE :: proc(name: string, condition: bool, loc := #caller_location) {
 //--------------------------------------------------------------------------------
 //################################################################################
 //--------------------------------------------------------------------------------
-ptrToBytes :: proc(ptr: [^]byte, #any_int len: int) -> []byte {return ptr[:len]}
-rawptrToBytes :: proc(ptr: rawptr, #any_int len: int) -> []byte {return (cast([^]byte)ptr)[:len]}
+ptrToBytes :: proc(ptr: [^]byte, #any_int len: int) -> []u8 {return ptr[:len]}
+rawptrToBytes :: proc(ptr: rawptr, #any_int len: int) -> []u8 {return (cast([^]byte)ptr)[:len]}
 //--------------------------------------------------------------------------------
 bytesToString :: proc {
 	bytesSliceToString,
 	ptrToString,
 	rawptrToString,
 }
-bytesSliceToString :: proc(b: []byte) -> string {
+bytesSliceToString :: proc(b: []u8) -> string {
 	return string(b)
 }
-ptrToString :: proc(ptr: ^[]byte, #any_int len: int) -> string {
+ptrToString :: proc(ptr: ^[]u8, #any_int len: int) -> string {
 	return ptr == nil ? "" : string(ptr[:len])
 }
 rawptrToString :: proc(ptr: rawptr, #any_int len: int) -> string {
@@ -569,7 +569,7 @@ bytesToCString :: proc {
 	ptrToCString,
 	rawptrToCString,
 }
-bytesSliceToCString :: proc(b: []byte) -> cstring {
+bytesSliceToCString :: proc(b: []u8) -> cstring {
 	if len(b) == 0 do return nil
 	b[len(b) - 1] = 0 // force last byte to be zero incase not properly null terminated
 	return cstring(&b[0])
@@ -672,8 +672,8 @@ main :: proc() {
 	compareCString("compareCString pass", "foo", "foo")
 	compareCString("compareCString fail", "bar", "foo")
 
-	compareBytes("compareBytes pass", []byte{'f', 'o', 'o'}, []byte{'f', 'o', 'o'})
-	compareBytes("compareBytes fail", []byte{'b', 'a', 'r'}, []byte{'f', 'o', 'o'})
+	compareBytes("compareBytes pass", []u8{'f', 'o', 'o'}, []u8{'f', 'o', 'o'})
+	compareBytes("compareBytes fail", []u8{'b', 'a', 'r'}, []u8{'f', 'o', 'o'})
 
 	compareByte("compareByte pass", 42, 42)
 	compareByte("compareByte fail", 0, 42)

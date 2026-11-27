@@ -42,7 +42,7 @@ main :: proc() {
 
 		handle, err := os.open(
 			fmt.tprintf("%s/test.txt", TEST_DIR),
-			os.O_CREATE | os.O_WRONLY,
+			os.O_CREATE | os.O_WRONLY | os.O_TRUNC,
 			os.perm_number(0o700),
 		)
 		if err != nil {

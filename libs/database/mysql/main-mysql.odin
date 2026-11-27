@@ -170,7 +170,7 @@ main :: proc() {
 		//------------------------------------------------------------
 		// mysql_stmt_init
 		//------------------------------------------------------------
-		sql :: "INSERT INTO test(_u8, _i8, _u16, _i16, _u24, _i24, _u32, _i32, _u64, _i64, _f32, _f64, _varchar, _text, _blob, _blob_nullable) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);"
+		sql: cstring = "INSERT INTO test(_u8, _i8, _u16, _i16, _u24, _i24, _u32, _i32, _u64, _i64, _f32, _f64, _varchar, _text, _blob, _blob_nullable) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);"
 		stmt := mysql_stmt_init(db_handle)
 		ut.compareTypeID("mysql_stmt_init: stmt", type_of(stmt), ^MYSQL_STMT)
 		ut.compareInteger("mysql_stmt_init: mysql_errno", mysql_errno(db_handle), 0)

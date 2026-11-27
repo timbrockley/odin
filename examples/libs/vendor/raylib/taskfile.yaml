@@ -1,0 +1,46 @@
+version: "3"
+
+vars:
+  CACHE_PATH: ".odin-cache"
+  OUTPUT_PATH: "odin-out"
+
+tasks:
+  clean:
+    cmds:
+      - rm -rf {{.CACHE_PATH}} {{.OUTPUT_PATH}}
+
+  dependencies:
+    silent: true
+    cmds:
+      - |
+        if dpkg -s libx11-dev >/dev/null 2>&1; then
+          echo "libx11-dev: installed"
+        else
+          echo "libx11-dev: not installed"
+          echo "install using: sudo apt install -y libx11-dev"
+          exit 1
+        fi
+
+  build:
+    deps: [dependencies]
+    dir: "{{.OUTPUT_PATH}}"
+    cmds:
+      - odin build ../main.odin -file -out:main -o:speed
+
+  debug:
+    deps: [dependencies]
+    dir: "{{.OUTPUT_PATH}}"
+    cmds:
+      - odin build ../main.odin -file -out:main -debug
+
+  run:
+    deps: [dependencies]
+    dir: "{{.OUTPUT_PATH}}"
+    cmds:
+      - odin run ../main.odin -file
+
+  test:
+    deps: [dependencies]
+    dir: "{{.OUTPUT_PATH}}"
+    cmds:
+      - odin run ../main.odin -file

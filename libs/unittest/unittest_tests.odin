@@ -69,7 +69,7 @@ ptrToBytes_test :: proc(t: ^testing.T) {
 @(test)
 bytesToString_test :: proc(t: ^testing.T) {
 	//------------------------------------------------------------
-	string_bytes := []byte{'A', 'B', 'C'}
+	string_bytes := []u8{'A', 'B', 'C'}
 	{
 		result_string := bytesToString(string_bytes)
 		testing.expect(t, type_of(result_string) == string)
@@ -86,7 +86,7 @@ bytesToString_test :: proc(t: ^testing.T) {
 		testing.expect_value(t, result_string, "ABC")
 	}
 	//------------------------------------------------------------
-	cstring_bytes := []byte{'A', 'B', 'C', '\x00'}
+	cstring_bytes := []u8{'A', 'B', 'C', '\x00'}
 	{
 		result_cstring := bytesToCString(cstring_bytes)
 		testing.expect(t, type_of(result_cstring) == cstring)
