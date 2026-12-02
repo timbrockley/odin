@@ -1,0 +1,43 @@
+version: "3"
+
+vars:
+  OUTPUT_PATH: "odin-out"
+  OUTPUT:
+    sh: basename $(pwd)
+
+tasks:
+  clean:
+    cmds:
+      - rm -rf {{.OUTPUT_PATH}}
+
+  build:
+    dir: "{{.OUTPUT_PATH}}/libs/system"
+    cmds:
+      - test -e ../unittest || ln -s ../../../unittest ../
+      - test -e system.odin || ln -s ../../../system.odin
+      - test -e main.odin || ln -s ../../../main.odin
+      - odin build . -out:main -o:speed
+
+  debug:
+    dir: "{{.OUTPUT_PATH}}/libs/system"
+    cmds:
+      - test -e ../unittest || ln -s ../../../unittest ../
+      - test -e system.odin || ln -s ../../../system.odin
+      - test -e main.odin || ln -s ../../../main.odin
+      - odin build . -out:main -debug
+
+  run:
+    dir: "{{.OUTPUT_PATH}}/libs/system"
+    cmds:
+      - test -e ../unittest || ln -s ../../../unittest ../
+      - test -e main.odin || ln -s ../../../main.odin
+      - test -e system.odin || ln -s ../../../system.odin
+      - odin run . -debug
+
+  test:
+    dir: "{{.OUTPUT_PATH}}/libs/system"
+    cmds:
+      - test -e ../unittest || ln -s ../../../unittest ../
+      - test -e main.odin || ln -s ../../../main.odin
+      - test -e system.odin || ln -s ../../../system.odin
+      - odin run . -debug
