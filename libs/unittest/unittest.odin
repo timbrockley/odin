@@ -9,6 +9,7 @@ import "core:mem"
 import "core:mem/virtual"
 import "core:path/filepath"
 import "core:reflect"
+import "core:strings"
 import "core:sync"
 import "core:sync/chan"
 import "core:time"
@@ -231,6 +232,34 @@ compareCString :: proc(name: string, actual: cstring, expected: cstring, loc := 
 		printActual(); printfln(":   %s", actual)
 		//----------------------------------------
 		printExpected(); printfln(": %s", expected)
+		//----------------------------------------
+		printLine()
+		//----------------------------------------
+		count_failed += 1
+		//----------------------------------------
+	}
+	//-----------------------------------------------------------
+}
+//--------------------------------------------------------------------------------
+stringContains :: proc(name: string, data: string, substring: string, loc := #caller_location) {
+	//-----------------------------------------------------------
+	if options.skip_after_fail && count_failed > 0 do return
+	//-----------------------------------------------------------
+	if strings.contains(data, substring) {
+		//----------------------------------------
+		if options.show_passes {
+			printPass(loc)
+			printfln(": %s", name)
+			printLine()
+		}
+		//----------------------------------------
+		count_passed += 1
+		//----------------------------------------
+	} else {
+		//----------------------------------------
+		printFail(loc); printfln(":     %s", name)
+		//----------------------------------------
+		printExpected(); printfln(": %v", substring)
 		//----------------------------------------
 		printLine()
 		//----------------------------------------
