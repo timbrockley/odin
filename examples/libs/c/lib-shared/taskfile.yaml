@@ -17,8 +17,6 @@ tasks:
       - cp ../main.odin .
       - odin build main.odin -file -out:odinmain -no-rpath -o:speed
       - patchelf --replace-needed {{.TASKFILE_DIR}}/{{.OUTPUT_PATH}}/libmath.so ./libmath.so odinmain
-      - rm -f {{.TASKFILE_DIR}}/{{.OUTPUT_PATH}}/libmath.o
-      - rm -f {{.TASKFILE_DIR}}/{{.OUTPUT_PATH}}/main.odin
 
   run:
     dir: "{{.OUTPUT_PATH}}"
