@@ -12,26 +12,28 @@ tasks:
   build:
     dir: "{{.OUTPUT_PATH}}"
     cmds:
-     - odin build ../ -out:main-sqlite -o:speed
+      - test -e database-sqlite.odin || ln -s ../database-sqlite.odin
+      - test -e main-sqlite.odin || ln -s ../main-sqlite.odin
+      - odin build . -out:main-sqlite -debug
 
   debug:
     dir: "{{.OUTPUT_PATH}}"
     cmds:
-      - odin build ../ -out:main-sqlite -debug
+      - test -e database-sqlite.odin || ln -s ../database-sqlite.odin
+      - test -e main-sqlite.odin || ln -s ../main-sqlite.odin
+      - odin build . -out:main-sqlite -debug
 
   run:
     dir: "{{.OUTPUT_PATH}}"
     cmds:
-      - mkdir -p libs
-      - test -s libs/unittest || ln -s ../../../unittest/ libs/
-      - cp ../database-sqlite.odin .
-      - cp ../main-sqlite.odin .
+      - test -e database-sqlite.odin || ln -s ../database-sqlite.odin
+      - test -e main-sqlite.odin || ln -s ../main-sqlite.odin
       - odin run . -debug
 
   test:
     dir: "{{.OUTPUT_PATH}}"
     cmds:
-      - cp ../database-sqlite.odin .
-      - cp ../database-sqlite_tests.odin .
+      - test -e database-sqlite.odin || ln -s ../database-sqlite.odin
+      - test -e database-sqlite_tests.odin || ln -s ../database-sqlite_tests.odin
       - odin test .
 
